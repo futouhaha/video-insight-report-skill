@@ -184,5 +184,18 @@ if args.pdf:
         print('PDF skipped: Chrome/Chromium not found')
     else:
         url = HTML.as_uri()
-        subprocess.run([chrome,'--headless=new','--no-sandbox','--disable-gpu','--allow-file-access-from-files',f'--print-to-pdf={PDF}',url], check=True)
+        # Keep exported PDFs clean for formal reports: no browser URL/path/date headers or footers.
+        # Chromium versions have used both flag names; pass both for compatibility.
+        cmd = [
+            chrome,
+            '--headless=new',
+            '--no-sandbox',
+            '--disable-gpu',
+            '--allow-file-access-from-files',
+            '--no-pdf-header-footer',
+            '--print-to-pdf-no-header',
+            f'--print-to-pdf={PDF}',
+            url,
+        ]
+        subprocess.run(cmd, check=True)
         print('PDF:', PDF)
